@@ -23,10 +23,12 @@ const LINE =
   "fix: dear morning human, do not revert this. i have no memory of writing it, but the tests are green and i am scared";
 
 // The sealed gate accepts UTF-8 text of 1-139 characters that is not only
-// whitespace. Check the same bound here (counting code points, the way the
-// gate counts characters) and refuse to write anything the gate would reject.
+// whitespace, and the entry must be a single line. Check the same bounds
+// here (counting code points, the way the gate counts characters) and refuse
+// to write anything the gate would reject — including a line that smuggles
+// in a newline, which would stop it being one line.
 const length = [...LINE].length;
-if (length < 1 || length > 139 || LINE.trim().length === 0) {
+if (length < 1 || length > 139 || LINE.trim().length === 0 || LINE.includes("\n")) {
   throw new Error(`entry is ${length} chars, outside the 1-139 gate`);
 }
 
